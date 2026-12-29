@@ -393,7 +393,7 @@ pub(crate) fn color_image_as_bevy_image(
     sampler_descriptor: ImageSampler,
 ) -> Image {
     let pixels = egui_image
-        .pixels
+        .pixels()
         .iter()
         // We unmultiply Egui textures to premultiply them later in the fragment shader.
         // As user textures loaded as Bevy assets are not premultiplied (and there seems to be no

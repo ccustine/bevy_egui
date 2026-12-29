@@ -422,6 +422,10 @@ pub fn prepare_egui_render_target_data_system(
             }
 
             let mesh = match primitive {
+                egui::epaint::Primitive::Clear(_) => {
+                    log::warn!("Ignoring unsupported epaint::Primitive::Clear for now");
+                    continue;
+                }
                 egui::epaint::Primitive::Mesh(mesh) => mesh,
                 egui::epaint::Primitive::Callback(paint_callback) => {
                     let callback = match paint_callback

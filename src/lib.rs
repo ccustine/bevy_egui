@@ -1516,7 +1516,7 @@ impl EguiClipboard {
             && let Err(err) = clipboard.set_image(arboard::ImageData {
                 width: image.width(),
                 height: image.height(),
-                bytes: std::borrow::Cow::Borrowed(bytemuck::cast_slice(&image.pixels)),
+                bytes: std::borrow::Cow::Borrowed(bytemuck::cast_slice(&image.pixels())),
             })
         {
             log::error!("Failed to set clipboard contents: {:?}", err);

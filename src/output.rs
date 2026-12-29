@@ -68,6 +68,9 @@ pub fn process_output_system(
                     #[cfg(all(feature = "manage_clipboard", not(target_os = "android")))]
                     egui_clipboard.set_image(_image);
                 }
+                egui::OutputCommand::TextSelectionSettled(_) => {
+                    // No-op: clipboard/selection settled is informational for integrations that need it.
+                }
                 egui::OutputCommand::OpenUrl(_url) => {
                     #[cfg(feature = "open_url")]
                     {
